@@ -1,4 +1,4 @@
-//Author: Ahmed Amin
+
 //Purpose: Declare CampusGraph class
 #ifndef CAMPUS_GRAPH_H
 #define CAMPUS_GRAPH_H
@@ -23,6 +23,8 @@ class CampusGraph{
     void showGraph() const;
     void showGraphStats() const;
     void tryBFS(const string& source) const;
+    void shortestPath(const string& start, const string& destination) const;
+    void connectivityReport() const;
     void loadBuildings(const string& filename);
     void loadConnections(const string& filename);
 
