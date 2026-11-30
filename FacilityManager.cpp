@@ -204,6 +204,27 @@ void FacilityManager::searchFacilityByID(
     << found->category
     << endl;
 }
+
+void FacilityManager::searchFacilityByName(
+    const string& enteredName,
+    ostream& output) const
+{
+    string target = trim(enteredName);
+    int matches = 0;
+    for(const Facility& facility : facilities)
+    {
+        if(trim(facility.name) == target)
+        {
+            output
+                << facility.id << " | "
+                << facility.name << " | "
+                << facility.building << " | "
+                << facility.category << endl;
+            matches++;
+        }
+    }
+    output << "Matches: " << matches << endl;
+}
 void FacilityManager::searchFacilityByCategory(
     const string& enteredCategory,
     ostream& output) const
@@ -227,6 +248,7 @@ void FacilityManager::searchFacilityByCategory(
            << matches
            << endl;
 }
+
 int FacilityManager::getFacilityCount() const
 {
     return facilities.size();
