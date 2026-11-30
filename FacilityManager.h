@@ -23,6 +23,9 @@ public:
   void searchFacilityByID(
     const string& id,
     ostream& output);
+  void searchFacilityByName(
+    const string& name,
+    ostream& output) const;
   int getFacilityCount() const;
 };
 
