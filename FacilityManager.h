@@ -26,6 +26,11 @@ public:
   void searchFacilityByName(
     const string& name,
     ostream& output) const;
+  void searchFacilityByCategory(
+    const string& category,
+    ostream& output) const;
+  void categoryReport(
+    ostream& output) const;
   int getFacilityCount() const;
 };
 
