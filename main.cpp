@@ -10,35 +10,54 @@ using namespace std;
 
 void displayMenu()
 {
-    cout << "\n=====================================\n";
-    cout << " SMART CAMPUS NAVIGATION SYSTEM\n";
-    cout << "=====================================\n";
+    cout << "\n========== SMART CAMPUS SYSTEM ==========\n";
     cout << "1. View all facilities\n";
     cout << "2. Search facility by ID\n";
-    cout << "3. View campus graph\n";
-    cout << "4. Display graph counts and degrees\n";
-    cout << "5. Find reachable buildings (BFS)\n";
-    cout << "6. Add department\n";
-    cout << "7. Search department\n";
-    cout << "8. Display department hierarchy\n";
-    cout << "9. Run preorder traversal\n";
-    cout << "10. Exit\n";
-    cout << "=====================================\n";
+    cout << "3. Search facility by name\n";
+    cout << "4. Search facility by category\n";
+    cout << "5. View campus graph\n";
+    cout << "6. Display graph counts and degrees\n";
+    cout << "7. Find reachable buildings (BFS)\n";
+    cout << "8. Find shortest path (BFS)\n";
+    cout << "9. Add department\n";
+    cout << "10. Search department\n";
+    cout << "11. Display department hierarchy\n";
+    cout << "12. Preorder traversal\n";
+    cout << "13. Postorder traversal\n";
+    cout << "14. Level-order traversal\n";
+    cout << "15. Department statistics\n";
+    cout << "16. Facility category report\n";
+    cout << "17. Graph connectivity report\n";
+    cout << "18. Exit\n";
+    cout << "=========================================\n";
     cout << "Enter choice: ";
 }
 
-int main(int arcg, char* arcv[])
+int main(int argc, char* argv[])
 {
+    string dataDirectory = "data";
+
+    if(argc > 1)
+    {
+        dataDirectory = argv[1];
+    }
+
     FacilityManager facilityManager;
     CampusGraph campusGraph;
     DepartmentTree departmentTree;
 
-    // Load facility and department data
-    facilityManager.loadFromFile("data/facilities.txt");
-    departmentTree.loadFromFile("data/departments.txt");
-    
-    campusGraph.loadBuildings("data/buildings.txt");
-    campusGraph.loadConnections("data/connections.txt");
+    campusGraph.loadBuildings(
+        dataDirectory + "/buildings.txt");
+
+    campusGraph.loadConnections(
+        dataDirectory + "/connections.txt");
+
+    facilityManager.loadFromFile(
+        dataDirectory + "/facilities.txt");
+
+    departmentTree.loadFromFile(
+        dataDirectory + "/departments.txt");
+
     int choice;
 
     while(true)
@@ -47,22 +66,20 @@ int main(int arcg, char* arcv[])
 
         if(!(cin >> choice))
         {
-            cout << "\nInvalid menu input.\n";
+            cout << "Invalid menu input.\n";
 
             cin.clear();
 
             cin.ignore(
                 numeric_limits<streamsize>::max(),
-                '\n'
-            );
+                '\n');
 
             continue;
         }
 
         cin.ignore(
             numeric_limits<streamsize>::max(),
-            '\n'
-        );
+            '\n');
 
         switch(choice)
         {
@@ -74,75 +91,94 @@ int main(int arcg, char* arcv[])
 
             case 2:
             {
-                string facilityID;
+                string id;
 
-                cout
-                << "Enter Facility ID: ";
-
-                getline(cin, facilityID);
+                cout << "Enter Facility ID: ";
+                getline(cin, id);
 
                 facilityManager.searchFacilityByID(
-                    facilityID,
-                    cout
-                );
+                    id,
+                    cout);
 
                 break;
             }
 
             case 3:
             {
-                campusGraph.showGraph();
+                string name;
+
+                cout << "Enter Facility Name: ";
+                getline(cin, name);
+
+                facilityManager.searchFacilityByName(
+                    name,
+                    cout);
+
                 break;
             }
 
             case 4:
             {
-                campusGraph.showGraphStats();
+                string category;
+
+                cout << "Enter Category: ";
+                getline(cin, category);
+
+                facilityManager.searchFacilityByCategory(
+                    category,
+                    cout);
+
                 break;
             }
 
             case 5:
             {
-                string building;
-
-                cout
-                << "Enter starting building: ";
-
-                getline(cin, building);
-
-                if(building.empty())
-                {
-                    cout
-                    << "Building name cannot be blank."
-                    << endl;
-                }
-                else
-                {
-                    campusGraph.tryBFS(building);
-                }
-
+                campusGraph.showGraph();
                 break;
             }
 
             case 6:
             {
+                campusGraph.showGraphStats();
+                break;
+            }
+
+            case 7:
+            {
+                string building;
+
+                cout << "Enter starting building: ";
+                getline(cin, building);
+                campusGraph.tryBFS(building);
+                break;
+            }
+
+            case 8:
+            {
+                string start;
+                string destination;
+
+                cout << "Enter start building: ";
+                getline(cin, start);
+
+                cout << "Enter destination building: ";
+                getline(cin, destination);
+
+                campusGraph.shortestPath(
+                    start,
+                    destination);
+
+                break;
+            }
+
+            case 9:
+            {
                 string departmentName;
                 string parentName;
                 string errorMessage;
 
-                cout
-                << "Department name: ";
-
+                cout << "Department name: ";
                 getline(cin, departmentName);
-
-                if(departmentName.empty())
-                {
-                    cout
-                    << "Department name can't be blank."
-                    << endl;
-
-                    break;
-                }
 
                 if(departmentTree.isEmpty())
                 {
@@ -150,77 +186,83 @@ int main(int arcg, char* arcv[])
                 }
                 else
                 {
-                    cout
-                    << "Parent department: ";
-
+                    cout << "Parent department: ";
                     getline(cin, parentName);
                 }
 
-                if(
-                    departmentTree.addDepartment(
+                if(departmentTree.addDepartment(
                         departmentName,
                         parentName,
-                        errorMessage
-                    )
-                )
+                        errorMessage))
                 {
                     cout
-                    << "Department added successfully."
-                    << endl;
+                        << "Department added successfully.\n";
                 }
                 else
                 {
                     cout
-                    << errorMessage
-                    << endl;
+                        << errorMessage
+                        << endl;
                 }
 
                 break;
             }
-
-            case 7:
+            case 10:
             {
-                string departmentName;
+                string department;
 
-                cout
-                << "Enter department name: ";
-
-                getline(cin, departmentName);
+                cout << "Enter department name: ";
+                getline(cin, department);
 
                 departmentTree.displayDepartmentSearch(
-                    departmentName,
-                    cout
-                );
+                    department,
+                    cout);
 
                 break;
             }
-
-            case 8:
+            case 11:
             {
                 departmentTree.displayHierarchy(cout);
                 break;
             }
-
-            case 9:
+            case 12:
             {
                 departmentTree.displayPreorder(cout);
                 break;
             }
-
-            case 10:
+            case 13:
             {
-                cout
-                << "Exiting program..."
-                << endl;
-
+                departmentTree.displayPostorder(cout);
+                break;
+            }
+            case 14:
+            {
+                departmentTree.displayLevelOrder(cout);
+                break;
+            }
+            case 15:
+            {
+                departmentTree.displayStatistics(cout);
+                break;
+            }
+            case 16:
+            {
+                facilityManager.categoryReport(cout);
+                break;
+            }
+            case 17:
+            {
+                campusGraph.connectivityReport();
+                break;
+            }
+            case 18:
+            {
+                cout << "Exiting program...\n";
                 return 0;
             }
-
             default:
             {
-                cout
-                << "Invalid menu choice."
-                << endl;
+                cout << "Invalid menu choice.\n";
                 break;
             }
         }
