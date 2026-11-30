@@ -32,6 +32,10 @@ public:
     void displayDepartmentSearch(const string& name, ostream& output) const;
     void displayHierarchy(ostream& output) const;
     void displayPreorder(ostream& output) const;
+    void displayPostorder(ostream& output) const;
+    void displayLevelOrder(ostream& output) const;
+    void displayStatistics(ostream& output) const;
+
     void loadFromFile(const string& filename);
 
 private:
@@ -45,5 +49,10 @@ private:
     int calculateDepth(const DepartmentNode* node) const;
     void displayHierarchyRecursive(DepartmentNode* node, int depth, ostream& output) const;
     void preorderRecursive(DepartmentNode* node, vector<string>& result) const;
+    void postorderRecursive(DepartmentNode* node, vector<string>& result) const;
+
+    int countDepartments(DepartmentNode* node) const;
+    int countLeaves(DepartmentNode* node) const;
+    int calculateHeight(DepartmentNode* node) const;
 };
 #endif
