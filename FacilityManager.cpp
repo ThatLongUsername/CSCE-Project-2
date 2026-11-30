@@ -4,6 +4,7 @@
 #include <sstream>
 #include <algorithm>
 #include <cctype>
+#include <iomanip>
 
 FacilityManager::FacilityManager()
 {
@@ -252,4 +253,59 @@ void FacilityManager::searchFacilityByCategory(
 int FacilityManager::getFacilityCount() const
 {
     return facilities.size();
+}
+
+void FacilityManager::categoryReport(
+    ostream& output) const
+{
+    if(facilities.empty())
+    {
+        output << "No facilities available.\n";
+        output << "Total: 0\n";
+        return;
+    }
+    vector<string> categories;
+    vector<int> counts;
+    for(const Facility& facility : facilities)
+    {
+        string current = facility.category;
+
+        bool found = false;
+
+        for(size_t i = 0; i < categories.size(); i++)
+        {
+            if(categories[i] == current)
+            {
+                counts[i]++;
+                found = true;
+                break;
+            }
+        }
+        if(!found)
+        {
+            categories.push_back(current);
+            counts.push_back(1);
+        }
+    }
+    output << "\nFacility Category Report\n\n";
+    for(size_t i = 0; i < categories.size(); i++)
+    {
+        double percent =
+            (counts[i] * 100.0)
+            / facilities.size();
+        
+        output
+            << categories[i]
+            << " | "
+            << counts[i]
+            << " | "
+            << fixed
+            << setprecision(1)
+            << percent
+            << "%\n";
+    }
+    output
+        << "\nTotal: "
+        << facilities.size()
+        << endl;
 }
